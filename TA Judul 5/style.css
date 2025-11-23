@@ -1,0 +1,113 @@
+/* Styling Umum dan Responsive Design */
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.calculator {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    width: 300px; /* Lebar default untuk desktop/tablet */
+    background-color: #fff;
+    padding: 20px;
+    
+    /* Responsive design untuk mobile */
+    max-width: 90%; 
+}
+
+/* Display */
+.calculator-screen {
+    width: 100%;
+    height: 60px;
+    background-color: #252525;
+    color: #fff;
+    text-align: right;
+    padding: 10px;
+    font-size: 2em;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box; 
+    overflow: hidden; /* Penting untuk ekspresi panjang */
+}
+
+/* Tombol */
+.calculator-keys {
+    display: grid;
+    /* Layout 5 kolom: 5 tombol memory/operator */
+    grid-template-columns: repeat(5, 1fr); 
+    grid-gap: 8px;
+}
+
+.calculator-keys button {
+    height: 50px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background-color: #e0e0e0;
+}
+
+.calculator-keys button:hover {
+    filter: brightness(0.95);
+}
+
+/* Warna Khusus untuk Tombol */
+.operator, .equal-sign {
+    background-color: #ff9500;
+    color: #fff;
+}
+
+.clear, .memory-func, .history {
+    background-color: #d0d0d0;
+    font-size: 1em;
+}
+
+/* Penyesuaian Grid untuk Tombol Tertentu */
+.zero-key {
+    grid-column: span 2; 
+}
+
+.equal-sign {
+    grid-row: 6 / span 1; 
+    grid-column: 5 / span 1; 
+}
+
+/* Penyesuaian layout untuk layar yang lebih kecil (Mobile) */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%; 
+        border-radius: 0;
+    }
+    .calculator-keys {
+        /* Pindah ke layout 4 kolom yang lebih umum di mobile */
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .all-clear {
+        grid-column: 1 / span 2;
+    }
+    .clear-entry {
+        grid-column: 3 / span 1;
+    }
+
+    .operator[value="÷"] {
+        grid-column: 4 / span 1;
+    }
+    
+    .zero-key {
+        grid-column: 1 / span 2;
+    }
+
+    .equal-sign {
+        grid-row: auto; 
+        grid-column: 4 / span 1; 
+    }
+}
